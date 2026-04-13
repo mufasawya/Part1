@@ -64,7 +64,14 @@ public class Login {
             }
             
             
-                    
+            public String cellphoneNumValidity (String cellphoneNum){ //additional method to meet requirements; couldn't find any other that met them.
+                if (cellphoneNum.contains("+27")&&
+                        cellphoneNum.length()==12){
+                    return "Cell number successfully captured.";
+                }else{
+                    return "Cell number is incorrectly formatted or does not contain an international code; please correct the number and try again.";
+                }
+            }        
                     
                    
          }  
