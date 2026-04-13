@@ -44,9 +44,34 @@ public class Login {
                return "User has been successfully registered.";
              
              }
+             
+              public boolean loginUser(String inputPassword, String inputUsername){
+                
+                 String storedUsername = inputUsername;
+               String storedPassword = inputPassword;
+               
+                return storedUsername.equals(inputUsername)&&
+                        storedPassword.equals(inputPassword);
+            }
+            
+            
+            public String returnLoginStatus(String inputPassword, String inputUsername, String firstName, String lastName){ //firstName and lastName allow output to match specified one in requirements.
+                if (loginUser(inputPassword, inputUsername)){
+                    return "Welcome" + " " + firstName + " " + lastName + "," + " " + "it is great to see you again.";
+                }else{
+                    return "Login failed";
+                }
+            }
+            
+            
+                    
+                    
+                   
+         }  
+
 
     
-} 
+ 
 
     
 
