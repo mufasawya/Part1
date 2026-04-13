@@ -12,6 +12,40 @@ package com.mycompany.part1;
 //Boolean logic explained by https://www.sitepoint.com/boolean-data-type/
 public class Login {
     
+    public boolean checkUsername(String username){
+                 return username.contains("_")&&
+                         username.length()<=5;
+             }
+             
+             public boolean checkPasswordComplexity (String password){
+                 return password.matches(".*[A-Z].*")&&
+                         password.matches(".*[0-9].*")&&
+                         password.matches(".*[a-zA-Z0-9].*")&&
+                         password.length() >=8;
+             }
+             
+             public boolean checkCellPhoneNumber (String cellphoneNum){
+                 return cellphoneNum.contains("+27")&&
+                         cellphoneNum.length() == 12;
+             }
+             
+             public String registerUser (String username, String password){
+                 
+                 if (!checkUsername(username)){
+                     return "Username is not correctly formatted; please ensure that your username contains an underscore and is no more than five characters in length.";
+                 }
+                 
+                 
+                 if (!checkPasswordComplexity(password)){
+                     return "Password is not correctly formatted; please ensure that the password contains at least eight characters, a capital letter, a number, and a special character.";   
+                 }
+                      
+    
+               return "User has been successfully registered.";
+             
+             }
+
+    
 } 
 
     
