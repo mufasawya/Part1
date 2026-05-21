@@ -9,6 +9,7 @@ package com.mycompany.part1;
  * @author Student
  */
 
+import java.util.Random;
 import java.util.Scanner;
 
 //Regex patterns used in this class were adapted from https://www.geeksforgeeks.org/java/regular-expressions-in-java/
@@ -20,6 +21,7 @@ public class Part1 {
         
         
         Scanner input = new Scanner(System.in);
+        Random rand = new Random();
         
         
          System.out.print("-------CREATE YOUR ACCOUNT!-------");
@@ -109,8 +111,169 @@ public class Part1 {
        }
        }while (!(inputUsername.equals(username)&&
                inputPassword.equals(password)));
-    }
+    
+        System.out.print("-----WELCOME TO QUICKCHAT!-----");
+        
+        int menuChoice;
+        int messageAmt;
+        String recipient;
+        String userMessage;
+        int messageChoice;
+        int messageDeletion;
+        
+        
+       System.out.print("\n\n-------MENU-------");
+       System.out.print("\n1)Send Messages");
+       System.out.print("\n2)Show recently sent messages");
+       System.out.print("\n3)Quit");
+       
+       do{
+           System.out.print("\nPlease make a selection: ");
+           menuChoice = input.nextInt();
+           
+           if(menuChoice > 4 || menuChoice < 1){
+               System.out.print("Error. Try again.");
+       }
+       
+           if (menuChoice == 1){
+               System.out.print("\nNumber of messages to send: ");
+               messageAmt = input.nextInt();
+               input.nextLine(); // clears "ENTER" entered after number input.
+               
+               for(int i=1; i <= messageAmt ; i++){
+                   long messageId = 1000000000L + (long) (rand.nextDouble() * 90000000000L);
+                   
+                   
+                   
+                   do{
+                       System.out.print("\nEnter recipient: ");
+                   recipient = input.nextLine();
+                   
+                       if (recipient.contains("+27")&&
+                       recipient.length()==12){
+                          
+                          do{
+                              System.out.print("\n---------------------------");
+                              System.out.print("\nEnter message: ");
+                          userMessage = input.nextLine();
+                          
+                            if (userMessage.length() > 250){
+                             System.out.print("\nPlease enter a message of less than 250 characters.");
+                          }else{
+                              System.out.print("\n1) Send Message");
+                              System.out.print("\n2) Disregard Message");
+                              System.out.print("\n3) Store Message");
+                              
+                              do{ 
+                              System.out.print("\n----Choose an option: ");
+                              messageChoice = input.nextInt();
+                              input.nextLine();
+                          
+                          if (messageChoice == 1){
+                              System.out.print("\nMessage successfully sent.");
+                              }else if (messageChoice ==2){
+                                  
+                                  do{
+                                      System.out.print("\nPress 0 to delete the message: ");
+                                  messageDeletion = input.nextInt();
+                                  
+                                      if (messageDeletion == 0){
+                                          System.out.print("Message successfully deleted.");
+                                      }else{
+                                          System.out.print("Error. Message not deleted.");
+                                      }
+                                  }while(!(messageDeletion == 0));
+                                  
+                              }else if (messageChoice == 3){
+                                  System.out.print("Message successfully stored.");
+                              }else{
+                                  do{
+                                      System.out.print("Invalid choice.");
+                                      System.out.print("\nChoose an option: ");
+                              messageChoice = input.nextInt();
+                              input.nextLine();
+                                      
+                                  }while(messageChoice >= 4);
+                                  
+                              }
+                              
+                              
+                              
+                          }while(messageChoice > 3);
+                          }
+                          
+                          }while(!(userMessage.length() < 250));
+                          
+                          
+                          
+                       }else{
+                           System.out.print("Invalid recipient. Please try again.");
+                          
+                       }
+                   }while(!(recipient.contains("+27")&&
+                            recipient.length() == 12));
+                   
+                   
+           }
+           }
+           if (menuChoice == 2){
+            System.out.print("Coming soon!");
+           }
+           
+           if (menuChoice == 3){
+           System.exit(0);
+           }
+           }while(menuChoice != 3);
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+           
+       } 
 }
+
 
     
 
