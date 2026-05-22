@@ -112,7 +112,7 @@ public class Part1 {
        }while (!(inputUsername.equals(username)&&
                inputPassword.equals(password)));
     
-        System.out.print("\n\n-----WELCOME TO QUICKCHAT!-----");
+       System.out.print("\n\n-----WELCOME TO QUICKCHAT!-----");
         
         int menuChoice;
         int messageAmt;
@@ -120,6 +120,7 @@ public class Part1 {
         String userMessage;
         int messageChoice;
         int messageDeletion;
+        int sentMessageCount = 0;
         
         do{
        System.out.print("\n\n-------MENU-------");
@@ -165,13 +166,33 @@ public class Part1 {
                               System.out.print("\n3) Store Message");
                               
                               do{ 
-                              System.out.print("\nChoose an option: ");
+                              System.out.print("\n----Choose an option: ");
                               messageChoice = input.nextInt();
                               input.nextLine();
                           
                           if (messageChoice == 1){
                               System.out.print("\nMessage successfully sent.");
-                              System.out.print("\n--------------------");
+                              sentMessageCount++;
+                              
+                              String[] messageWords = userMessage.split(" ");
+                              
+                              String firstWord= messageWords[0];
+                              String lastWord = messageWords[messageWords.length - 1];
+                              
+                              String firstTwoDigits = String.valueOf(messageId).substring(0, 2);
+                              
+                              String messageHash = firstTwoDigits + ":" + i + ":" + firstWord.toUpperCase() + lastWord.toUpperCase();
+                              
+                             
+                              
+                              System.out.print("\n\n-----Message information-----");
+                              System.out.print("\nMessage ID: " + messageId);
+                              System.out.print("\nMessage Hash: " + messageHash);
+                              System.out.print("\nRecipient: " + recipient);
+                              System.out.print("\nMessage: " + "'" + userMessage + "'");
+                            
+                              
+                              
                               }else if (messageChoice ==2){
                                   
                                   do{
@@ -218,6 +239,8 @@ public class Part1 {
                    
                    
            }
+           
+           System.out.print("\nTotal messages sent: " + sentMessageCount);
            }
            if (menuChoice == 2){
             System.out.print("Coming soon!");
@@ -274,10 +297,6 @@ public class Part1 {
            
            
            
+           
         } 
        } 
-
-
-
-    
-
