@@ -112,7 +112,7 @@ public class Part1 {
        }while (!(inputUsername.equals(username)&&
                inputPassword.equals(password)));
     
-        System.out.print("-----WELCOME TO QUICKCHAT!-----");
+        System.out.print("\n\n-----WELCOME TO QUICKCHAT!-----");
         
         int menuChoice;
         int messageAmt;
@@ -121,13 +121,13 @@ public class Part1 {
         int messageChoice;
         int messageDeletion;
         
-        
+        do{
        System.out.print("\n\n-------MENU-------");
        System.out.print("\n1)Send Messages");
        System.out.print("\n2)Show recently sent messages");
        System.out.print("\n3)Quit");
        
-       do{
+      
            System.out.print("\nPlease make a selection: ");
            menuChoice = input.nextInt();
            
@@ -153,7 +153,7 @@ public class Part1 {
                        recipient.length()==12){
                           
                           do{
-                              System.out.print("\n---------------------------");
+                              System.out.print("\n--------------------");
                               System.out.print("\nEnter message: ");
                           userMessage = input.nextLine();
                           
@@ -165,12 +165,13 @@ public class Part1 {
                               System.out.print("\n3) Store Message");
                               
                               do{ 
-                              System.out.print("\n----Choose an option: ");
+                              System.out.print("\nChoose an option: ");
                               messageChoice = input.nextInt();
                               input.nextLine();
                           
                           if (messageChoice == 1){
                               System.out.print("\nMessage successfully sent.");
+                              System.out.print("\n--------------------");
                               }else if (messageChoice ==2){
                                   
                                   do{
@@ -179,6 +180,7 @@ public class Part1 {
                                   
                                       if (messageDeletion == 0){
                                           System.out.print("Message successfully deleted.");
+                                          System.out.print("\n-------------------");
                                       }else{
                                           System.out.print("Error. Message not deleted.");
                                       }
@@ -186,6 +188,7 @@ public class Part1 {
                                   
                               }else if (messageChoice == 3){
                                   System.out.print("Message successfully stored.");
+                                  System.out.print("\n--------------------");
                               }else{
                                   do{
                                       System.out.print("Invalid choice.");
@@ -218,6 +221,7 @@ public class Part1 {
            }
            if (menuChoice == 2){
             System.out.print("Coming soon!");
+            System.out.print("\n--------------------");
            }
            
            if (menuChoice == 3){
@@ -270,9 +274,9 @@ public class Part1 {
            
            
            
-           
+        } 
        } 
-}
+
 
 
     
