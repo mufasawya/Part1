@@ -11,6 +11,8 @@ package com.mycompany.part1;
 
 import java.util.Random;
 import java.util.Scanner;
+import java.io.FileWriter; // for JSON
+import java.io.IOException; // for JSON
 
 //Regex patterns used in this class were adapted from https://www.geeksforgeeks.org/java/regular-expressions-in-java/
 //Validation logic inspired by https://stackoverflow.com/questions/684468/where-should-validation-logic-be-implemented
@@ -111,6 +113,8 @@ public class Part1 {
        }
        }while (!(inputUsername.equals(username)&&
                inputPassword.equals(password)));
+       
+       // Part 2 begins here.
     
        System.out.print("\n\n-----WELCOME TO QUICKCHAT!-----");
         
@@ -121,6 +125,7 @@ public class Part1 {
         int messageChoice;
         int messageDeletion;
         int sentMessageCount = 0;
+        String messageHash = "";
         
         do{
        System.out.print("\n\n-------MENU-------");
@@ -181,7 +186,7 @@ public class Part1 {
                               
                               String firstTwoDigits = String.valueOf(messageId).substring(0, 2);
                               
-                              String messageHash = firstTwoDigits + ":" + i + ":" + firstWord.toUpperCase() + lastWord.toUpperCase();
+                              messageHash = firstTwoDigits + ":" + i + ":" + firstWord.toUpperCase() + lastWord.toUpperCase();
                               
                              
                               
@@ -209,6 +214,13 @@ public class Part1 {
                                   
                               }else if (messageChoice == 3){
                                   System.out.print("Message successfully stored.");
+                                  
+                                  messageStorage( //Message storage in JSON
+                                            messageId,
+                                            messageHash,
+                                            recipient,
+                                            userMessage);
+                                  
                                   System.out.print("\n--------------------");
                               }else{
                                   do{
@@ -299,4 +311,36 @@ public class Part1 {
            
            
         } 
-       } 
+       
+    // Storing messages in a JSON file
+       public static void messageStorage(
+             long messageId,
+               String messageHash,
+               String recipient,
+               String userMessage){
+           
+           try {
+               
+               FileWriter writer = 
+                       new FileWriter("messages.json", true);
+               
+               writer.write("{\n");
+               writer.write("\"messageId\":\"" + messageId + "\",\n");
+               writer.write("\"messageHash\":\"" + messageHash + "\",\n");
+               writer.write("\"recipient\":\"" + recipient + "\",\n");
+               writer.write("\"message\":\"" + userMessage + "\"\n");
+               writer.write("}\n\n");
+
+               writer.close();
+
+               } catch (IOException e) {
+
+               System.out.println("Error saving message.");
+
+}
+}
+}
+       
+    
+
+       
