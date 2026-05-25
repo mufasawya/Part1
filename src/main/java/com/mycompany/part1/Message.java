@@ -29,8 +29,8 @@ public class Message {
                    public String createMessageHash (long messageId, String userMessage, int i){
                        String[] messageWords = userMessage.split(" ");
                               
-                              String firstWord= messageWords[0];
-                              String lastWord = messageWords[messageWords.length - 1];
+                              String firstWord= messageWords[0].replaceAll("[^a-zA-Z0-9]", "");
+                              String lastWord = messageWords[messageWords.length - 1].replaceAll("[^a-zA-Z0-9]", "");
                               
                               String firstTwoDigits = String.valueOf(messageId).substring(0, 2);
                               
@@ -60,7 +60,7 @@ public class Message {
                        String print = "\nMessage ID: " + messageId +
                                       "\nMessage Hash: " + messageHash +
                                       "\nRecipient: " + recipient +
-                                      "\nMessage: " + "'" + userMessage + "'";
+                                      "\nMessage: " + userMessage;
                        
                        return print;
                    }
@@ -70,7 +70,7 @@ public class Message {
                    }
                    
                    // Storing messages in a JSON file
-       public static void storeMessages(
+       public String storeMessages(
              long messageId,
                String messageHash,
                String recipient,
@@ -89,13 +89,29 @@ public class Message {
                writer.write("}\n\n");
 
                writer.close();
+               
+               return "Message successfully stored.";
 
                } catch (IOException e) {
 
-               System.out.println("Error saving message.");
-                   
-                   
+               return("Error saving message.");
+                    
+               }
+       }
+           
+           public String checkMessageLength(String message){ // Additional method to check message length, as I couldn't find one that did so.
+
+           if(message.length() <= 250){
+
+             return "Message ready to send.";
+
+              }else{
+
+            int charactersExceeded = message.length() - 250;
+
+            return "Message exceeds 250 characters by " + charactersExceeded + ", please reduce size.";
+                 }
                }
     
-}
+
 }
