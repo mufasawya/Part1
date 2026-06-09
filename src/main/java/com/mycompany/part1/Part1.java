@@ -147,12 +147,13 @@ public class Part1 {
        System.out.print("\n1)Send Messages");
        System.out.print("\n2)Show recently sent messages");
        System.out.print("\n3)Quit");
+       System.out.print("\n4)Stored messages");
        
       
            System.out.print("\nPlease make a selection: ");
            menuChoice = input.nextInt();
            
-           if(menuChoice > 4 || menuChoice < 1){
+           if(menuChoice > 5 || menuChoice < 1){
                System.out.print("Error. Try again.");
        }
        
@@ -226,6 +227,7 @@ public class Part1 {
                                   do{
                                       System.out.print("\nPress 0 to delete the message: ");
                                   messageDeletion = input.nextInt();
+                                  input.nextLine();
                                   
                                       if (messageDeletion == 0){
                                           System.out.print("Message successfully deleted.");
@@ -299,6 +301,132 @@ public class Part1 {
            if (menuChoice == 3){
            System.exit(0);
            }
+           
+           if (menuChoice == 4){
+               System.out.print("\n-------STORED MESSAGES-------");
+               System.out.print("\n1)Senders & Recipients");
+               System.out.print("\n2)Longest Stored Message");
+               System.out.print("\n3)Search by Message ID");
+               System.out.print("\n4)Search by recipient");
+               System.out.print("\n5)Delete by Message Hash");
+               System.out.print("\n6)Stored Message Details");
+               System.out.print("\nPlease make a selection: ");
+               storedChoice = input.nextInt();
+               
+               if (storedChoice == 1){
+                   
+                   for (int i = 0; i < storedMessageIndex; i++ ){
+                       
+                       System.out.print("\n--------------");
+                       System.out.println("\nSender: " + firstName);
+                       System.out.println("Recipient: " + recipients[i]);
+                       
+                   }
+               }else if (storedChoice == 2){
+                   
+                   //Declarations
+                   String longestMessage = ""; //Initialising with an empty string
+                   String longestRecipient = "";
+                   
+                   for (int i = 0; i < storedMessageIndex; i++){
+                       
+                       if(storedMessages[i].length() > longestMessage.length()){
+                           
+                           longestMessage = storedMessages[i];
+                           longestRecipient = recipients[i];
+                       }
+                   }
+                       System.out.print("\nLongest message: " + longestMessage);
+                       System.out.print("\nRecipient: " + longestRecipient);
+                   
+               }else if (storedChoice == 3){
+                  
+                   System.out.print("\nEnter message ID: ");
+                   long searchId = input.nextLong();
+                   
+                   boolean found = false; //Flag for whether the ID was found or not
+                   
+                   for (int i = 0; i < storedMessageIndex; i++){
+                       
+                       if (messageIds[i] == searchId){
+                           
+                           System.out.println("\nRecipient: " + recipients[i]);
+                           System.out.println("Message: " + storedMessages[i]);
+                           
+                           found = true;
+                       }
+                       
+                       //When ID isn't found
+                       if (!found){
+                           System.out.println("Message ID not found.");
+                       }
+                   }
+               }else if (storedChoice == 4){
+                   
+                   System.out.print("Enter recipient number: ");
+                   String searchRecipient = input.nextLine();
+                   
+                   boolean found = false;//Flag for whether recipient was found or not
+                   
+                   for (int i = 0; i < storedMessageIndex; i++){
+                       
+                       if (recipients[i].equals(searchRecipient)){
+                           
+                           System.out.println("Recipient: " + recipients[i]);
+                           System.out.println("Message: " + storedMessages[i]);
+                           
+                           found = true;
+                       }
+                       
+                   }
+                   //When recipient isn't found
+                       if (!found){
+                           System.out.println("No messages found for this recipient.");
+                       }  
+                   
+               }else if (storedChoice == 5){
+                   
+                   System.out.print("Enter message hash: ");
+                   String searchHash = input.nextLine();
+                   
+                   boolean found = false; //Flag for whether message hash was found or not
+                   
+                   for (int i = 0; i < storedMessageIndex; i++){
+                       
+                       if (messageHashes[i].equals(searchHash)){
+                           found = true;
+                       }
+                       
+                       storedMessages[i] = null;
+                       messageHashes[i] = null;
+                       recipients[i] = null;
+                       messageIds[i] = 0;
+                       
+                       System.out.println("Message successfully deleted.");
+
+                       if(!found){
+                            System.out.println("Message hash not found.");
+                       }
+                   }
+                   
+                   
+               }else if (storedChoice == 6){
+                   
+                   for (int i = 0; i < storedMessageIndex; i++){
+                       
+                       if(storedMessages[i] != null){
+                           System.out.println("Message ID: " + messageIds[i]);
+                           System.out.println("Message Hash: " + messageHashes[i]);
+                           System.out.println("Recipient: " + recipients[i]);
+                           System.out.println("Message: " + storedMessages[i]);
+                           System.out.println();
+                       }
+                   }
+               }
+               
+               
+           }
+           
            }while(menuChoice != 3);
            
            
