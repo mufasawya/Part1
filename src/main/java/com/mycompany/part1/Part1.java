@@ -126,6 +126,21 @@ public class Part1 {
         int messageDeletion;
         int sentMessageCount = 0;
         String messageHash = "";
+        int storedChoice;
+        
+        // 150 was chosen for the array sizes as a reasonable maximum of messages.
+        String[] sentMessages = new String[150];
+        String[] disregardedMessages = new String[150];
+        String[] storedMessages = new String[150];
+        String[] messageHashes = new String[150];
+        String[] recipients = new String[150];
+        
+        long[] messageIds = new long[150];
+        
+        
+        int sentMessageIndex = 0;
+        int disregardedIndex = 0;
+        int storedMessageIndex = 0;
         
         do{
        System.out.print("\n\n-------MENU-------");
@@ -171,7 +186,7 @@ public class Part1 {
                               System.out.print("\n3) Store Message");
                               
                               do{ 
-                              System.out.print("\n----Choose an option: ");
+                              System.out.print("\nChoose an option: ");
                               messageChoice = input.nextInt();
                               input.nextLine();
                           
@@ -181,12 +196,20 @@ public class Part1 {
                               
                               String[] messageWords = userMessage.split(" ");
                               
-                              String firstWord= messageWords[0];
-                              String lastWord = messageWords[messageWords.length - 1];
+                              String firstWord= messageWords[0].replaceAll("[^a-zA-Z0-9]", "");
+                              String lastWord = messageWords[messageWords.length - 1].replaceAll("[^a-zA-Z0-9]", ""); // Regex to remove punctuation marks from hash.
                               
                               String firstTwoDigits = String.valueOf(messageId).substring(0, 2);
                               
                               messageHash = firstTwoDigits + ":" + i + ":" + firstWord.toUpperCase() + lastWord.toUpperCase();
+                              
+                              //Array population for sent messages
+                              sentMessages[sentMessageIndex] = userMessage;
+                              messageHashes[sentMessageIndex] = messageHash;
+                              messageIds[sentMessageIndex] = messageId;
+                              recipients[sentMessageIndex] = recipient;
+                              
+                              sentMessageIndex++; //Array counter increase
                               
                              
                               
@@ -206,6 +229,12 @@ public class Part1 {
                                   
                                       if (messageDeletion == 0){
                                           System.out.print("Message successfully deleted.");
+                                          
+                                           //Array population for disregarded messages
+                                          disregardedMessages[disregardedIndex] = userMessage;
+                                          
+                                          disregardedIndex++; //Array counter increase
+                                          
                                           System.out.print("\n-------------------");
                                       }else{
                                           System.out.print("Error. Message not deleted.");
@@ -214,6 +243,14 @@ public class Part1 {
                                   
                               }else if (messageChoice == 3){
                                   System.out.print("Message successfully stored.");
+                                  
+                                  //Array population for stored messages
+                                  storedMessages[storedMessageIndex] = userMessage;
+                                  messageHashes[storedMessageIndex] = messageHash;
+                                  recipients[storedMessageIndex] = recipient;
+                                  messageIds[storedMessageIndex] = messageId;
+                                  
+                                  storedMessageIndex++; //Array counter increase
                                   
                                   messageStorage( //Message storage in JSON
                                             messageId,
@@ -255,7 +292,7 @@ public class Part1 {
            System.out.print("\nTotal messages sent: " + sentMessageCount);
            }
            if (menuChoice == 2){
-            System.out.print("Coming soon!");
+            System.out.print("\nComing soon!");
             System.out.print("\n--------------------");
            }
            
