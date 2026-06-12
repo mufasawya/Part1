@@ -132,8 +132,9 @@ public class Part1 {
         String[] sentMessages = new String[150];
         String[] disregardedMessages = new String[150];
         String[] storedMessages = new String[150];
-        String[] messageHashes = new String[150];
+        String[] sentMessageHashes = new String[150];
         String[] recipients = new String[150];
+        String[] storedMessageHashes = new String[150];
         
         long[] messageIds = new long[150];
         
@@ -179,6 +180,15 @@ public class Part1 {
                               System.out.print("\nEnter message: ");
                           userMessage = input.nextLine();
                           
+                          String[] messageWords = userMessage.split(" ");
+                              
+                              String firstWord= messageWords[0].replaceAll("[^a-zA-Z0-9]", "");
+                              String lastWord = messageWords[messageWords.length - 1].replaceAll("[^a-zA-Z0-9]", ""); // Regex to remove punctuation marks from hash.
+                              
+                              String firstTwoDigits = String.valueOf(messageId).substring(0, 2);
+                              
+                              messageHash = firstTwoDigits + ":" + i + ":" + firstWord.toUpperCase() + lastWord.toUpperCase();
+                          
                             if (userMessage.length() > 250){
                              System.out.print("\nPlease enter a message of less than 250 characters.");
                           }else{
@@ -195,18 +205,10 @@ public class Part1 {
                               System.out.print("\nMessage successfully sent.");
                               sentMessageCount++;
                               
-                              String[] messageWords = userMessage.split(" ");
-                              
-                              String firstWord= messageWords[0].replaceAll("[^a-zA-Z0-9]", "");
-                              String lastWord = messageWords[messageWords.length - 1].replaceAll("[^a-zA-Z0-9]", ""); // Regex to remove punctuation marks from hash.
-                              
-                              String firstTwoDigits = String.valueOf(messageId).substring(0, 2);
-                              
-                              messageHash = firstTwoDigits + ":" + i + ":" + firstWord.toUpperCase() + lastWord.toUpperCase();
-                              
+                             
                               //Array population for sent messages
                               sentMessages[sentMessageIndex] = userMessage;
-                              messageHashes[sentMessageIndex] = messageHash;
+                              sentMessageHashes[sentMessageIndex] = messageHash;
                               messageIds[sentMessageIndex] = messageId;
                               recipients[sentMessageIndex] = recipient;
                               
@@ -248,7 +250,7 @@ public class Part1 {
                                   
                                   //Array population for stored messages
                                   storedMessages[storedMessageIndex] = userMessage;
-                                  messageHashes[storedMessageIndex] = messageHash;
+                                  storedMessageHashes[storedMessageIndex] = messageHash;
                                   recipients[storedMessageIndex] = recipient;
                                   messageIds[storedMessageIndex] = messageId;
                                   
@@ -318,8 +320,8 @@ public class Part1 {
                    for (int i = 0; i < storedMessageIndex; i++ ){
                        
                        System.out.print("\n--------------");
-                       System.out.println("\nSender: " + firstName);
-                       System.out.println("Recipient: " + recipients[i]);
+                       System.out.print("\nSender: " + firstName);
+                       System.out.print("\nRecipient: " + recipients[i]);
                        
                    }
                }else if (storedChoice == 2){
@@ -330,16 +332,21 @@ public class Part1 {
                    
                    for (int i = 0; i < storedMessageIndex; i++){
                        
-                       if(storedMessages[i].length() > longestMessage.length()){
+                       if(storedMessages[i] != null &&
+                               storedMessages[i].length() > longestMessage.length()){
                            
                            longestMessage = storedMessages[i];
                            longestRecipient = recipients[i];
                        }
                    }
+                   System.out.print("\n--------------------");
                        System.out.print("\nLongest message: " + longestMessage);
                        System.out.print("\nRecipient: " + longestRecipient);
+                   System.out.print("\n--------------------");
                    
                }else if (storedChoice == 3){
+                   
+                   System.out.print("\n--------------------");
                   
                    System.out.print("\nEnter message ID: ");
                    long searchId = input.nextLong();
@@ -350,31 +357,39 @@ public class Part1 {
                        
                        if (messageIds[i] == searchId){
                            
+                           System.out.print("\n--------------------");
                            System.out.println("\nRecipient: " + recipients[i]);
-                           System.out.println("Message: " + storedMessages[i]);
+                           System.out.print("Message: " + storedMessages[i]);
+                           System.out.print("\n--------------------");
                            
                            found = true;
+                           break;
                        }
-                       
+                   }
                        //When ID isn't found
                        if (!found){
                            System.out.println("Message ID not found.");
                        }
-                   }
+                   
                }else if (storedChoice == 4){
                    
-                   System.out.print("Enter recipient number: ");
+                   System.out.print("\n--------------------");
+                   
+                   System.out.print("\nEnter recipient number: ");
+                   input.nextLine(); //Removes previous "ENTER"
                    String searchRecipient = input.nextLine();
                    
                    boolean found = false;//Flag for whether recipient was found or not
                    
                    for (int i = 0; i < storedMessageIndex; i++){
                        
-                       if (recipients[i].equals(searchRecipient)){
+                       if (recipients[i] != null &&
+                               recipients[i].equals(searchRecipient)){
                            
-                           System.out.println("Recipient: " + recipients[i]);
-                           System.out.println("Message: " + storedMessages[i]);
-                           
+                           System.out.print("\n--------------------");
+                           System.out.print("\nRecipient: " + recipients[i]);
+                           System.out.print("\nMessage: " + storedMessages[i]);
+                           System.out.print("\n--------------------");
                            found = true;
                        }
                        
@@ -386,40 +401,51 @@ public class Part1 {
                    
                }else if (storedChoice == 5){
                    
-                   System.out.print("Enter message hash: ");
+                   System.out.print("\n--------------------");
+                   
+                   System.out.print("\nEnter message hash: ");
+                   input.nextLine(); //Removes previous "ENTER"
                    String searchHash = input.nextLine();
                    
                    boolean found = false; //Flag for whether message hash was found or not
                    
                    for (int i = 0; i < storedMessageIndex; i++){
                        
-                       if (messageHashes[i].equals(searchHash)){
-                           found = true;
-                       }
-                       
+                       if (storedMessageHashes[i] != null &&
+                               storedMessageHashes[i].equals(searchHash)){
+           
                        storedMessages[i] = null;
-                       messageHashes[i] = null;
+                       storedMessageHashes[i] = null;
                        recipients[i] = null;
                        messageIds[i] = 0;
                        
+                       found = true;
+                       
                        System.out.println("Message successfully deleted.");
+                       
+                       break;
+                       }
+                   }
 
                        if(!found){
                             System.out.println("Message hash not found.");
                        }
-                   }
+                   
                    
                    
                }else if (storedChoice == 6){
                    
+                   System.out.print("\n--------------------");
+                   
                    for (int i = 0; i < storedMessageIndex; i++){
                        
                        if(storedMessages[i] != null){
-                           System.out.println("Message ID: " + messageIds[i]);
-                           System.out.println("Message Hash: " + messageHashes[i]);
-                           System.out.println("Recipient: " + recipients[i]);
-                           System.out.println("Message: " + storedMessages[i]);
-                           System.out.println();
+                           System.out.print("\nMessage ID: " + messageIds[i]);
+                           System.out.print("\nMessage Hash: " + storedMessageHashes[i]);
+                           System.out.print("\nRecipient: " + recipients[i]);
+                           System.out.print("\nMessage: " + storedMessages[i]);
+                           System.out.print("\n--------------------");
+                           
                        }
                    }
                }
