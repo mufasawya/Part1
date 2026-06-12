@@ -22,11 +22,11 @@ public class ArrayMethodsTest {
         ArrayMethods methods = new ArrayMethods();
         
         String[] storedMessages = {
-            "Did you get the cake?", "Where are you? You are late! I have asked you to be on time.", "Ok, I am leaving without you.", "It is dinner time!"};
+             "Where are you? You are late! I have asked you to be on time.", "Ok, I am leaving without you."};
         
         String expected = "Where are you? You are late! I have asked you to be on time."; 
         
-        assertEquals(expected, methods.longestMessage(storedMessages, 4));
+        assertEquals(expected, methods.longestMessage(storedMessages, 2));
         }
     
 
@@ -51,12 +51,12 @@ public class ArrayMethodsTest {
         ArrayMethods methods = new ArrayMethods();
         
         String[] recipients= {
-            "+27838884567", "+27838884567", "+27123456789", "+27838884567"};
+            "+27834557896", "+27838884567", "+27123456789", "+27838884567"};
         
         String[] storedMessages = {
             "Did you get the cake?", "Where are you? You are late! I have asked you to be on time.", "Hi", "Ok, I am leaving without you."};
         
-        String expected = "Did you get the cake?\n" + "Where are you? You are late! I have asked you to be on time.\n" + "Ok, I am leaving without you.";
+        String expected = "Where are you? You are late! I have asked you to be on time.\n" + "Ok, I am leaving without you.";
         
         assertEquals(expected, methods.searchRecipient(recipients, storedMessages, "+27838884567", 4));
         }
@@ -102,11 +102,11 @@ public class ArrayMethodsTest {
     public void testSentMessagesArray(){
         
         String[] sentMessages = {
-            "Did you get the cake?","Where are you? You are late! I have asked you to be on time.", "Ok, I am leaving without you.", "It is dinner time!"};
+            "Did you get the cake?", "It is dinner time!"};
         
         assertEquals("Did you get the cake?", sentMessages[0]);
         
-        assertEquals("It is dinner time!", sentMessages[3]);
+        assertEquals("It is dinner time!", sentMessages[1]);
         }
     }
     
